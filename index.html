@@ -266,58 +266,130 @@
       <div id="app-content" class="flex-1 px-4 py-4 flex flex-col justify-between">
 
         <!-- ========================================== -->
-        <!-- STEP 1: WISE-PSM Captive Portal Login      -->
+        <!-- STEP 1: Internet Passport (WISE-PSM) 1:1 Friendly UI -->
         <!-- ========================================== -->
-        <section id="view-step-1" class="animate-view space-y-4">
-          <div class="bg-gradient-to-br from-red-600 to-rose-700 rounded-3xl p-4 text-white shadow-md">
-            <div class="flex items-center justify-between mb-2">
-              <span class="bg-white/20 text-[11px] font-medium px-2.5 py-0.5 rounded-full flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
-                WISE-PSM Captive Portal
+        <section id="view-step-1" class="animate-view space-y-3.5">
+          <!-- Main Internet Passport Card -->
+          <div class="bg-slate-50 border border-slate-200/90 rounded-3xl p-4 shadow-xs space-y-3.5">
+            <!-- Top Network & Portal Pill -->
+            <div class="flex items-center justify-between gap-2">
+              <span class="bg-red-50 border border-red-200 text-red-700 text-[10px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1.5">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
+                WISE-PSM • ipass.swu.ac.th
               </span>
-              <span class="text-[11px] text-red-100">วิทยาเขตประสานมิตร / วิทยาเขตองครักษ์</span>
-            </div>
-            <h1 class="text-lg font-bold leading-snug">Sign in to WISE-PSM</h1>
-            <p class="text-xs text-red-100 mt-0.5">กรุณายืนยันตัวตนด้วย Buasri ID เพื่อเริ่มใช้งานอินเทอร์เน็ต มศว</p>
-          </div>
-
-          <div class="bg-slate-50 border border-slate-200/80 rounded-3xl p-4 space-y-3.5">
-            <div class="flex items-center justify-between">
-              <h2 class="font-semibold text-slate-800 text-sm">เข้าสู่ระบบ Buasri ID</h2>
-              <button type="button" onclick="runTypingDemo()" id="btn-autofill" class="text-xs font-medium bg-amber-100 active:bg-amber-200 text-amber-800 px-3 py-1.5 rounded-full transition">
-                ✨ จำลองพิมพ์อัตโนมัติ
-              </button>
+              <span class="text-[10px] font-semibold text-slate-400">I-Pass V6</span>
             </div>
 
+            <!-- Centered SWU Emblem & Internet Passport Title (matching ipass.swu.ac.th layout) -->
+            <div class="text-center pt-0.5 pb-1 space-y-1.5">
+              <div class="w-16 h-16 mx-auto drop-shadow-xs">
+                <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M100 4 C118 4 128 16 146 22 C164 28 178 40 184 58 C190 76 196 86 196 100 C196 114 190 124 184 142 C178 160 164 172 146 178 C128 184 118 196 100 196 C82 196 72 184 54 178 C36 172 22 160 16 142 C10 124 4 114 4 100 C4 86 10 76 16 58 C22 40 36 28 54 22 C72 16 82 4 100 4 Z" fill="#dc2626"/>
+                  <circle cx="100" cy="100" r="82" fill="#ffffff"/>
+                  <circle cx="100" cy="100" r="76" fill="none" stroke="#475569" stroke-width="2.5" stroke-dasharray="2 5"/>
+                  <circle cx="100" cy="100" r="46" fill="none" stroke="#64748b" stroke-width="1.5"/>
+                  <defs>
+                    <path id="portalTopArc" d="M 38,100 A 62,62 0 1,1 162,100" />
+                    <path id="portalBottomArc" d="M 33,103 A 67,67 0 0,0 167,103" />
+                  </defs>
+                  <text fill="#334155" font-size="16" font-weight="700" letter-spacing="1.5">
+                    <textPath href="#portalTopArc" startOffset="50%" text-anchor="middle">มหาวิทยาลัย</textPath>
+                  </text>
+                  <text fill="#334155" font-size="15.5" font-weight="700" letter-spacing="1">
+                    <textPath href="#portalBottomArc" startOffset="50%" text-anchor="middle">ศรีนครินทรวิโรฒ</textPath>
+                  </text>
+                  <polygon points="36,94 40,100 36,106 32,100" fill="#dc2626"/>
+                  <polygon points="164,94 168,100 164,106 160,100" fill="#dc2626"/>
+                  <g stroke="#334155" stroke-width="1.4">
+                    <line x1="70" y1="68" x2="70" y2="132"/><line x1="85" y1="68" x2="85" y2="132"/>
+                    <line x1="100" y1="68" x2="100" y2="132"/><line x1="115" y1="68" x2="115" y2="132"/>
+                    <line x1="130" y1="68" x2="130" y2="132"/><line x1="68" y1="70" x2="132" y2="70"/>
+                    <line x1="68" y1="85" x2="132" y2="85"/><line x1="68" y1="100" x2="132" y2="100"/>
+                    <line x1="68" y1="115" x2="132" y2="115"/><line x1="68" y1="130" x2="132" y2="130"/>
+                  </g>
+                  <line x1="100" y1="66" x2="100" y2="134" stroke="#dc2626" stroke-width="6.5"/>
+                  <line x1="66" y1="108" x2="134" y2="108" stroke="#dc2626" stroke-width="6.5"/>
+                  <path d="M 66 93 Q 105 93 130 67" fill="none" stroke="#dc2626" stroke-width="6.5"/>
+                </svg>
+              </div>
+              <div>
+                <h1 class="text-xl font-bold text-slate-800 tracking-tight leading-tight">Internet Passport</h1>
+                <p class="text-[11px] text-slate-500">ระบบยืนยันตัวตนการใช้อินเทอร์เน็ต • WISE-PSM</p>
+              </div>
+            </div>
+
+            <!-- Form Inputs (Buasri ID + Password) -->
             <div class="space-y-2.5">
               <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">Buasri ID (รหัสบัวศรี)</label>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="input-buasri" class="text-xs font-semibold text-slate-700">Buasri ID</label>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="shuffleBuasriPlaceholder()" title="สุ่มรหัสบัวศรีใหม่"
+                      class="text-[11px] font-medium bg-white border border-slate-200 active:bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full transition">
+                      🎲 สุ่มรหัส
+                    </button>
+                    <button type="button" onclick="runTypingDemo()" id="btn-autofill"
+                      class="text-[11px] font-medium bg-amber-100 active:bg-amber-200 text-amber-800 px-2.5 py-0.5 rounded-full transition">
+                      ✨ จำลองพิมพ์
+                    </button>
+                  </div>
+                </div>
                 <div class="relative">
                   <input id="input-buasri" type="text" value="" placeholder="เช่น 66101010401"
-                    class="w-full bg-white border-2 border-slate-200 focus:border-red-500 rounded-2xl px-3.5 py-2.5 text-base text-slate-800 outline-none transition" />
-                  <span id="check-user" class="hidden absolute right-3.5 top-3 text-emerald-600 font-bold">✓</span>
+                    class="w-full bg-white border-2 border-slate-200 focus:border-red-500 rounded-2xl pl-3.5 pr-9 py-2.5 text-base text-slate-800 outline-none transition" />
+                  <span id="icon-user" class="absolute right-3.5 top-3 text-slate-400">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+                  </span>
+                  <span id="check-user" class="hidden absolute right-3.5 top-2.5 text-emerald-600 font-bold">✓</span>
                 </div>
               </div>
 
               <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">Password (รหัสผ่าน)</label>
+                <label for="input-pass" class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
                 <div class="relative">
-                  <input id="input-pass" type="password" value="" placeholder="••••••••"
-                    class="w-full bg-white border-2 border-slate-200 focus:border-red-500 rounded-2xl px-3.5 py-2.5 text-base text-slate-800 outline-none transition" />
-                  <span id="check-pass" class="hidden absolute right-3.5 top-3 text-emerald-600 font-bold">✓</span>
+                  <input id="input-pass" type="password" value="" placeholder="ระบุรหัสผ่าน"
+                    class="w-full bg-white border-2 border-slate-200 focus:border-red-500 rounded-2xl pl-3.5 pr-9 py-2.5 text-base text-slate-800 outline-none transition" />
+                  <span id="icon-pass" class="absolute right-3.5 top-3 text-slate-400">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
+                  </span>
+                  <span id="check-pass" class="hidden absolute right-3.5 top-2.5 text-emerald-600 font-bold">✓</span>
                 </div>
               </div>
             </div>
 
+            <!-- Sign In Button -->
             <button onclick="handleWifiLogin()" id="btn-wifi-login"
               class="w-full bg-red-600 active:bg-red-700 text-white font-semibold text-base py-3 rounded-2xl shadow-md shadow-red-600/20 transition">
-              เชื่อมต่ออินเทอร์เน็ต
+              Sign In • เชื่อมต่ออินเทอร์เน็ต
             </button>
           </div>
 
-          <div class="bg-blue-50/70 border border-blue-100 rounded-2xl p-3 flex items-start gap-2">
-            <span class="text-blue-600 text-sm">🛡️</span>
-            <p class="text-xs text-slate-600 leading-relaxed">
+          <!-- I-Pass Help Links & Computer Center Contacts (matching ipass.swu.ac.th footer structure) -->
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-3 space-y-2 text-[11px] text-slate-600">
+            <div class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 font-medium text-sky-700">
+              <a href="https://ipass.swu.ac.th/ipass.pdf" target="_blank" rel="noopener noreferrer" class="hover:underline">คู่มือการใช้งาน I-Pass</a>
+              <span class="text-slate-300">•</span>
+              <a href="https://account.swu.ac.th/login" target="_blank" rel="noopener noreferrer" class="hover:underline">เปลี่ยนรหัสผ่าน</a>
+              <span class="text-slate-300">•</span>
+              <a href="http://webservices.swu.ac.th/mail/?to=ipass@swu.ac.th&title=ipass@swu.ac.th&subject=SWU%20I-Pass" target="_blank" rel="noopener noreferrer" class="hover:underline">แจ้งปัญหาการใช้งาน</a>
+              <span class="text-slate-300">•</span>
+              <a href="http://cc.swu.ac.th/Default.aspx?tabid=5220" target="_blank" rel="noopener noreferrer" class="hover:underline">I-Pass คืออะไร?</a>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-500">
+              <span class="font-semibold text-slate-600">ติดต่อสำนักคอมพิวเตอร์:</span>
+              <span>ประสานมิตร 15045, 15054, 15076 • องครักษ์ 21124, 21125</span>
+            </div>
+
+            <div class="text-center text-[10px] text-slate-400 pt-0.5">
+              Copyright © Computer Center, Srinakharinwirot University • I-Pass V6
+            </div>
+          </div>
+
+          <!-- Privacy Note -->
+          <div class="bg-blue-50/70 border border-blue-100 rounded-2xl p-2.5 flex items-start gap-2">
+            <span class="text-blue-600 text-xs mt-0.5">🛡️</span>
+            <p class="text-[11px] text-slate-600 leading-relaxed">
               ระบบ <strong class="text-slate-800">Wi-vote</strong> ตรวจสอบเฉพาะสถานะการรับทราบและการใช้สิทธิ โดย <strong class="text-slate-800">ไม่เชื่อมโยงตัวตนกับผู้สมัครที่คุณเลือก</strong>
             </p>
           </div>
@@ -358,7 +430,7 @@
               <div class="text-right">
                 <p class="text-[10px] text-red-100">เวลาปัจจุบัน (เปิดหีบ 08.00 – 17.00 น.)</p>
                 <p id="live-election-clock" class="font-mono font-extrabold text-base text-amber-300 tracking-wider leading-tight">
-                  14:32:08 น.
+                  --:--:-- น.
                 </p>
               </div>
             </div>
@@ -626,7 +698,7 @@
               </span>
               <h2 class="text-base font-extrabold text-emerald-950 mt-1">บันทึกคะแนนและเปิดใช้งาน WISE-PSM แล้ว</h2>
               <p class="text-[11px] text-emerald-800 mt-0.5">
-                ไม่เชื่อมโยงตัวตนกับผู้สมัครที่เลือก • 30 ธันวาคม 2569 (<span id="s4-updated-time">อัปเดตล่าสุด 14:32</span>)
+                ไม่เชื่อมโยงตัวตนกับผู้สมัครที่เลือก • 30 ธันวาคม 2569 (<span id="s4-updated-time">อัปเดตล่าสุด --:--</span>)
               </p>
             </div>
             <button onclick="finishAndUseInternet()"
@@ -830,32 +902,83 @@
     let factIndex = 0;
     const USER_FACULTY_ID = 'soc';
 
-    // Simulated Election Day Live Clock starting at 14:32:08 on 30 ธันวาคม 2569 and ticking every second
-    let simSecondsOfDay = 14 * 3600 + 32 * 60 + 8;
-
-    function formatLiveClock(totalSec) {
-      const h = Math.floor(totalSec / 3600) % 24;
-      const m = Math.floor((totalSec % 3600) / 60);
-      const s = totalSec % 60;
-      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')} น.`;
+    // Real-time local clock synced to the user's device clock
+    function getRealTimeHMS() {
+      const now = new Date();
+      return now.toLocaleTimeString('th-TH', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }) + ' น.';
     }
 
-    function formatShortTime(totalSec) {
-      const h = Math.floor(totalSec / 3600) % 24;
-      const m = Math.floor((totalSec % 3600) / 60);
-      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    function getRealTimeHM() {
+      const now = new Date();
+      return now.toLocaleTimeString('th-TH', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      });
     }
 
-    setInterval(() => {
-      simSecondsOfDay++;
+    function syncRealTimeClocks() {
       const clockEl = document.getElementById('live-election-clock');
       if (clockEl) {
-        clockEl.textContent = formatLiveClock(simSecondsOfDay);
+        clockEl.textContent = getRealTimeHMS();
       }
-      const shortT = formatShortTime(simSecondsOfDay);
       const s4t = document.getElementById('s4-updated-time');
-      if (s4t) s4t.textContent = `อัปเดตล่าสุด ${shortT}`;
-    }, 1000);
+      if (s4t) {
+        s4t.textContent = `อัปเดตล่าสุด ${getRealTimeHM()}`;
+      }
+    }
+
+    setInterval(syncRealTimeClocks, 1000);
+
+    // Random Buasri ID generator (11-digit SWU student ID format)
+    let currentRandomBuasri = '66101010401';
+
+    function generateRandomBuasriId() {
+      const years = ['65', '66', '67', '68'];
+      const facCodes = ['101010', '102010', '103010', '104010', '105010', '106010', '107010', '108010', '109010'];
+      const yr = years[Math.floor(Math.random() * years.length)];
+      const fc = facCodes[Math.floor(Math.random() * facCodes.length)];
+      const seq = String(Math.floor(Math.random() * 899) + 101).padStart(3, '0');
+      return `${yr}${fc}${seq}`;
+    }
+
+    function shuffleBuasriPlaceholder(animateSlot = true) {
+      const userInput = document.getElementById('input-buasri');
+      const checkUser = document.getElementById('check-user');
+      const iconUser = document.getElementById('icon-user');
+      const nextId = generateRandomBuasriId();
+      currentRandomBuasri = nextId;
+
+      if (!animateSlot) {
+        userInput.placeholder = `เช่น ${nextId}`;
+        return;
+      }
+
+      let spins = 0;
+      const slotTimer = setInterval(() => {
+        spins++;
+        const tempId = generateRandomBuasriId();
+        userInput.placeholder = `เช่น ${tempId}`;
+        if (userInput.value.trim() !== '') {
+          userInput.value = tempId;
+        }
+        if (spins >= 7) {
+          clearInterval(slotTimer);
+          userInput.placeholder = `เช่น ${nextId}`;
+          if (userInput.value.trim() !== '') {
+            userInput.value = nextId;
+            checkUser.classList.remove('hidden');
+            iconUser.classList.add('hidden');
+          }
+          addLog(`สุ่มตัวอย่าง Buasri ID ใหม่: ${nextId}`, 'INFO');
+        }
+      }, 45);
+    }
 
     /* Exact Reconciled Initial Data:
        วิทยาเขตประสานมิตร: 15,220 / 22,649 (67.20%)
@@ -985,7 +1108,7 @@
         leader: 'ผู้สมัครนายกองค์การนิสิต: นายธนกฤต วงศ์สุวรรณ',
         items: [
           ['สวัสดิการ', 'เพิ่มรอบรถสวัสดิการช่วงเช้าและเย็น', 'จัดตารางเดินรถรับส่งภายในวิทยาเขตทุก 10 นาทีในช่วงเวลาเร่งด่วน 07.30–09.30 น. และ 16.00–18.30 น.'],
-          ['กิจกรรมและงบประมาณ', 'เปิดเผยงบโครงการนิสิตออนไลน์ทุกไตรมาส', 'เผยแพร่รายละเอียดรายรับรายจ่ายขององค์การนิสิตผ่านเว็บไซต์ที่นิสิตตรวจสอบได้'],
+          ['กิจกรรมและงบประมาณ', 'เปิดเผยงบโครงการนิสิตออนไลน์ทุกไตรมาส', 'เผยแพร่รายละเอียดรายรับรายจ่ายขององค์การนิสิตผ่านเว็บไซต์ที่ตรวจสอบได้'],
           ['การเรียนการสอน', 'ขยายเวลาพื้นที่อ่านหนังสือช่วงสอบ', 'เปิดห้องอ่านหนังสือและจุดชาร์จไฟถึงเวลา 22.00 น. ตลอดสองสัปดาห์สอบกลางภาคและปลายภาค'],
           ['สิ่งแวดล้อม', 'เพิ่มจุดเติมน้ำดื่มสะอาดประจำอาคารเรียน', 'ติดตั้งเครื่องกรองน้ำพร้อมป้ายแสดงรอบเปลี่ยนไส้กรองทุกอาคารเรียนรวม'],
           ['สุขภาพจิตและความปลอดภัย', 'เพิ่มช่องทางนัดหมายปรึกษานักจิตวิทยาออนไลน์', 'เปิดระบบจองคิวให้คำปรึกษาแบบไม่เปิดเผยตัวตนล่วงหน้าได้ 24 ชั่วโมง']
@@ -1076,7 +1199,7 @@
 
     function addLog(msg, type = 'INFO') {
       const logBox = document.getElementById('system-log');
-      const time = formatLiveClock(simSecondsOfDay).replace(' น.', '');
+      const time = getRealTimeHMS().replace(' น.', '');
       const color = type === 'PRIVACY' ? 'text-amber-300' : type === 'SUCCESS' ? 'text-emerald-400' : 'text-sky-300';
       const entry = document.createElement('div');
       entry.className = color;
@@ -1132,32 +1255,41 @@
       const passInput = document.getElementById('input-pass');
       const checkUser = document.getElementById('check-user');
       const checkPass = document.getElementById('check-pass');
+      const iconUser = document.getElementById('icon-user');
+      const iconPass = document.getElementById('icon-pass');
       const btnAuto = document.getElementById('btn-autofill');
 
       userInput.value = '';
       passInput.value = '';
       checkUser.classList.add('hidden');
       checkPass.classList.add('hidden');
+      iconUser.classList.remove('hidden');
+      iconPass.classList.remove('hidden');
       btnAuto.disabled = true;
 
-      const sampleUser = '66101010401';
+      // Pick a fresh random Buasri ID every time demo typing runs
+      const sampleUser = generateRandomBuasriId();
+      currentRandomBuasri = sampleUser;
+      userInput.placeholder = `เช่น ${sampleUser}`;
       const samplePass = 'swupolsci2026';
       let i = 0;
       let j = 0;
 
-      addLog('เริ่มจำลองการพิมพ์ Buasri ID...', 'INFO');
+      addLog(`เริ่มจำลองการพิมพ์ Buasri ID (${sampleUser})...`, 'INFO');
 
       const typeUser = setInterval(() => {
         userInput.value += sampleUser[i];
         i++;
         if (i >= sampleUser.length) {
           clearInterval(typeUser);
+          iconUser.classList.add('hidden');
           checkUser.classList.remove('hidden');
           const typePass = setInterval(() => {
             passInput.value += samplePass[j];
             j++;
             if (j >= samplePass.length) {
               clearInterval(typePass);
+              iconPass.classList.add('hidden');
               checkPass.classList.remove('hidden');
               btnAuto.disabled = false;
               addLog('กรอกข้อมูลครบถ้วน พร้อมเชื่อมต่อ WISE-PSM', 'SUCCESS');
@@ -1290,7 +1422,7 @@
       const oTot = getCampusTotals('o');
       const pctP = formatPct(pTot.voted, pTot.eligible);
       const pctO = formatPct(oTot.voted, oTot.eligible);
-      const timeStr = formatShortTime(simSecondsOfDay);
+      const timeStr = getRealTimeHM();
 
       document.getElementById('stat-voted').textContent = totalV.toLocaleString();
       document.getElementById('stat-percent').textContent = pctAll;
@@ -1335,6 +1467,7 @@
       } else if (step === 2) {
         document.getElementById('view-step-2').classList.remove('hidden');
         subtitle.textContent = 'ขั้นที่ 2/4: แจ้งเตือนข้อมูลเลือกตั้ง (30 ธันวาคม 2569)';
+        syncRealTimeClocks();
         updateTurnoutUI(false);
       } else if (step === 3) {
         document.getElementById('view-step-3').classList.remove('hidden');
@@ -1342,13 +1475,15 @@
       } else if (step === 4) {
         document.getElementById('view-step-4').classList.remove('hidden');
         subtitle.textContent = 'ขั้นที่ 4/4: ลงทะเบียนใช้สิทธิเสร็จสมบูรณ์';
+        syncRealTimeClocks();
         setTimeout(() => updateTurnoutUI(true), 120);
       }
     }
 
     function handleWifiLogin() {
-      const userVal = document.getElementById('input-buasri').value.trim() || '66101010401';
-      document.getElementById('input-buasri').value = userVal;
+      const inputEl = document.getElementById('input-buasri');
+      const userVal = inputEl.value.trim() || currentRandomBuasri;
+      inputEl.value = userVal;
 
       const views = ['view-step-1', 'view-step-2', 'view-skipped', 'view-step-3', 'view-step-4'];
       views.forEach(id => document.getElementById(id).classList.add('hidden'));
@@ -1468,6 +1603,9 @@
 
     function simulateReconnectWifi() {
       addLog('--- จำลองการเชื่อมต่อ WISE-PSM รอบใหม่ ---', 'INFO');
+      if (!hasVoted) {
+        shuffleBuasriPlaceholder(false);
+      }
       showStep(1);
     }
 
@@ -1483,11 +1621,18 @@
       document.getElementById('input-pass').value = '';
       document.getElementById('check-user').classList.add('hidden');
       document.getElementById('check-pass').classList.add('hidden');
+      document.getElementById('icon-user').classList.remove('hidden');
+      document.getElementById('icon-pass').classList.remove('hidden');
       document.getElementById('btn-skipped-vote').classList.remove('hidden');
+      shuffleBuasriPlaceholder(false);
       updateStateBadges();
       addLog('รีเซ็ตสถานะและสถิติรายคณะกลับสู่ค่าเริ่มต้นแล้ว', 'INFO');
       showStep(1);
     }
+
+    // Initialize real-time clock & random Buasri ID on load
+    syncRealTimeClocks();
+    shuffleBuasriPlaceholder(false);
   </script>
 </body>
 </html>
